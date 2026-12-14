@@ -1,11 +1,17 @@
 <?php
-    $page = $_GET['page'];
-    
-    if (isset($page)) {
-        include  '/var/www/html/'. $page. ".php";
+    $pages = [
+        'site/index' => '/var/www/html/site/index.php',
+        'site/404' => '/var/www/html/site/404.php',
+        'site/about' => '/var/www/html/site/about.php'
+    ];
+
+    $page = $_GET['page'] ?? 'site/index';
+
+    if (is_string($page) && isset($pages[$page])) {
+        include $pages[$page];
     }
 
     else {
-        include 'index.php';
+        include $pages['site/index'];
     }
 ?>
