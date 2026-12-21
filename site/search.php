@@ -2,16 +2,14 @@
 	if (isset($_GET["search"])) {
 		$regex = "#</*(applet|link|style|script|iframe|frame|frameset|html|body|title|div|p|form|br)[^>]*>#i";
 	    
-        $search = str_replace("<", "&lt;", $_GET["search"]);
-		$search = str_replace(">", "&gt;", $search);
-		$search = urldecode($search);
+        $search = urldecode($_GET["search"]);
 						
         if(preg_match($regex, $search)) {
 				echo "error, try again";
 		}
 	    
         else {
-			$search = urldecode($search);
+			$search = htmlspecialchars($search, ENT_QUOTES, "UTF-8");
 				echo "You searched for: $search";
 		}
     }
